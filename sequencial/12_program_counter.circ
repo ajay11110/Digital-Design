@@ -82,19 +82,19 @@
     <comp lib="0" loc="(450,410)" name="Constant">
       <a name="width" val="4"/>
     </comp>
-    <comp lib="0" loc="(950,410)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="facing" val="west"/>
-      <a name="label" val="INSRT"/>
-      <a name="type" val="output"/>
-      <a name="width" val="8"/>
-    </comp>
     <comp lib="0" loc="(990,310)" name="Pin">
       <a name="appearance" val="NewPins"/>
       <a name="facing" val="west"/>
       <a name="label" val="PC"/>
       <a name="type" val="output"/>
       <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(990,380)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="INSRT"/>
+      <a name="type" val="output"/>
+      <a name="width" val="8"/>
     </comp>
     <comp lib="2" loc="(570,380)" name="Multiplexer">
       <a name="width" val="4"/>
@@ -109,9 +109,12 @@
       <a name="appearance" val="logisim_evolution"/>
       <a name="width" val="4"/>
     </comp>
-    <comp lib="5" loc="(670,320)" name="RAM">
+    <comp lib="5" loc="(670,320)" name="ROM">
       <a name="addrWidth" val="4"/>
       <a name="appearance" val="logisim_evolution"/>
+      <a name="contents">addr/data: 4 8
+0
+</a>
     </comp>
     <wire from="(280,410)" to="(360,410)"/>
     <wire from="(280,440)" to="(390,440)"/>
@@ -122,7 +125,10 @@
     <wire from="(360,330)" to="(360,370)"/>
     <wire from="(360,330)" to="(630,330)"/>
     <wire from="(390,430)" to="(390,440)"/>
-    <wire from="(420,370)" to="(470,370)"/>
+    <wire from="(420,370)" to="(430,370)"/>
+    <wire from="(430,310)" to="(430,370)"/>
+    <wire from="(430,310)" to="(670,310)"/>
+    <wire from="(430,370)" to="(470,370)"/>
     <wire from="(450,410)" to="(480,410)"/>
     <wire from="(470,370)" to="(470,390)"/>
     <wire from="(470,370)" to="(540,370)"/>
@@ -136,10 +142,9 @@
     <wire from="(580,400)" to="(590,400)"/>
     <wire from="(600,410)" to="(600,530)"/>
     <wire from="(620,390)" to="(630,390)"/>
-    <wire from="(630,310)" to="(630,330)"/>
-    <wire from="(630,310)" to="(990,310)"/>
     <wire from="(630,330)" to="(630,390)"/>
-    <wire from="(630,330)" to="(670,330)"/>
-    <wire from="(910,410)" to="(950,410)"/>
+    <wire from="(670,310)" to="(670,330)"/>
+    <wire from="(670,310)" to="(990,310)"/>
+    <wire from="(910,380)" to="(990,380)"/>
   </circuit>
 </project>

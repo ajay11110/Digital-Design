@@ -57,7 +57,7 @@
     <a name="circuit" val="accumulator"/>
     <a name="circuitnamedboxfixedsize" val="true"/>
     <a name="simulationFrequency" val="1.0"/>
-    <comp lib="0" loc="(1010,310)" name="Pin">
+    <comp lib="0" loc="(1030,270)" name="Pin">
       <a name="appearance" val="NewPins"/>
       <a name="facing" val="west"/>
       <a name="label" val="ACC"/>
@@ -111,8 +111,8 @@
     <comp lib="6" loc="(1110,350)" name="LED">
       <a name="label" val="Z"/>
     </comp>
-    <wire from="(1000,310)" to="(1000,340)"/>
-    <wire from="(1000,310)" to="(1010,310)"/>
+    <wire from="(1000,270)" to="(1000,340)"/>
+    <wire from="(1000,270)" to="(1030,270)"/>
     <wire from="(1000,340)" to="(1050,340)"/>
     <wire from="(1090,350)" to="(1110,350)"/>
     <wire from="(310,300)" to="(330,300)"/>
@@ -135,6 +135,8 @@
     <wire from="(490,360)" to="(690,360)"/>
     <wire from="(490,390)" to="(490,400)"/>
     <wire from="(490,400)" to="(530,400)"/>
+    <wire from="(510,270)" to="(1000,270)"/>
+    <wire from="(510,270)" to="(510,290)"/>
     <wire from="(510,290)" to="(510,320)"/>
     <wire from="(510,320)" to="(510,380)"/>
     <wire from="(510,320)" to="(530,320)"/>
@@ -156,8 +158,6 @@
     <wire from="(830,360)" to="(1050,360)"/>
     <wire from="(850,340)" to="(850,480)"/>
     <wire from="(870,320)" to="(890,320)"/>
-    <wire from="(890,260)" to="(890,310)"/>
-    <wire from="(890,310)" to="(1000,310)"/>
-    <wire from="(890,310)" to="(890,320)"/>
+    <wire from="(890,260)" to="(890,320)"/>
   </circuit>
 </project>

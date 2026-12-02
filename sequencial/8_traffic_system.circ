@@ -59,6 +59,7 @@
     <a name="simulationFrequency" val="1.0"/>
     <comp lib="0" loc="(220,520)" name="Clock">
       <a name="appearance" val="NewPins"/>
+      <a name="label" val="CLK"/>
     </comp>
     <comp lib="0" loc="(300,490)" name="Constant"/>
     <comp lib="0" loc="(480,710)" name="Constant">
@@ -119,18 +120,26 @@
     </comp>
     <comp lib="6" loc="(1240,100)" name="LED">
       <a name="color" val="#00f004"/>
+      <a name="label" val="NS_GREEN"/>
     </comp>
     <comp lib="6" loc="(1240,160)" name="LED">
       <a name="color" val="#f0b900"/>
+      <a name="label" val="NS_YELLLOW"/>
     </comp>
-    <comp lib="6" loc="(1240,200)" name="LED"/>
+    <comp lib="6" loc="(1240,200)" name="LED">
+      <a name="label" val="NS_RED"/>
+    </comp>
     <comp lib="6" loc="(1240,260)" name="LED">
       <a name="color" val="#00f004"/>
+      <a name="label" val="EW_GREEN"/>
     </comp>
     <comp lib="6" loc="(1240,320)" name="LED">
       <a name="color" val="#f0b900"/>
+      <a name="label" val="EW_YELLOW"/>
     </comp>
-    <comp lib="6" loc="(1240,370)" name="LED"/>
+    <comp lib="6" loc="(1240,370)" name="LED">
+      <a name="label" val="EW_RED"/>
+    </comp>
     <comp lib="6" loc="(190,740)" name="Button">
       <a name="label" val="reset"/>
     </comp>

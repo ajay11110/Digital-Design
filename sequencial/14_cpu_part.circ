@@ -85,6 +85,9 @@
     <comp lib="1" loc="(420,360)" name="AND Gate"/>
     <comp lib="1" loc="(420,430)" name="AND Gate"/>
     <comp lib="1" loc="(480,340)" name="OR Gate"/>
+    <comp lib="1" loc="(920,120)" name="OR Gate">
+      <a name="size" val="30"/>
+    </comp>
     <comp lib="2" loc="(570,120)" name="Decoder">
       <a name="select" val="2"/>
     </comp>
@@ -107,16 +110,13 @@
       <a name="label" val="IR_LD"/>
     </comp>
     <comp lib="6" loc="(940,120)" name="LED">
-      <a name="label" val="ACC_LOAD"/>
+      <a name="label" val="ACC_LD"/>
     </comp>
     <comp lib="6" loc="(940,150)" name="LED">
       <a name="label" val="PC_LD"/>
     </comp>
     <comp lib="6" loc="(940,180)" name="LED">
       <a name="label" val="HOLD"/>
-    </comp>
-    <comp lib="6" loc="(940,60)" name="LED">
-      <a name="label" val="ACC_LD"/>
     </comp>
     <comp lib="6" loc="(940,90)" name="LED">
       <a name="label" val="LOAD_IMM"/>
@@ -185,17 +185,18 @@
     <wire from="(810,100)" to="(840,100)"/>
     <wire from="(810,110)" to="(830,110)"/>
     <wire from="(810,120)" to="(820,120)"/>
-    <wire from="(810,90)" to="(860,90)"/>
+    <wire from="(810,90)" to="(880,90)"/>
     <wire from="(820,120)" to="(820,180)"/>
     <wire from="(820,180)" to="(940,180)"/>
     <wire from="(830,110)" to="(830,150)"/>
     <wire from="(830,150)" to="(940,150)"/>
-    <wire from="(840,100)" to="(840,120)"/>
-    <wire from="(840,120)" to="(940,120)"/>
-    <wire from="(860,60)" to="(860,90)"/>
-    <wire from="(860,60)" to="(940,60)"/>
-    <wire from="(860,90)" to="(940,90)"/>
+    <wire from="(840,100)" to="(840,130)"/>
+    <wire from="(840,130)" to="(890,130)"/>
+    <wire from="(880,110)" to="(890,110)"/>
+    <wire from="(880,90)" to="(880,110)"/>
+    <wire from="(880,90)" to="(940,90)"/>
     <wire from="(90,150)" to="(190,150)"/>
     <wire from="(90,290)" to="(510,290)"/>
+    <wire from="(920,120)" to="(940,120)"/>
   </circuit>
 </project>
