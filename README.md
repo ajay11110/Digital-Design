@@ -77,5 +77,3 @@ Digital Design/
 ├── sequencial/          Sequential logic projects
 └── README.md
 ```
-
-> **Note:** `sequencial` is the existing folder name and is preserved as-is.
