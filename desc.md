@@ -28,31 +28,29 @@ Digital Design/
 │   ├── auto_light_system.circ                      Darkness + motion automatic light controller
 │   ├── carry_look_ahead_adder_3_bit.circ           3-bit adder with partial lookahead carry logic
 │   └── traffic_light.circ                          Combinational warning-light logic (`L = E + MD`)
-├── sequencial/                                     16 `.circ` projects and 1 ROM hex image
-│   ├── 1_sr_and_gated_D_latch.circ                 NOR-based SR latch and gated D latch
-│   ├── 2_masterSlave_D.circ                        Gate-level master-slave D flip-flop vs. built-in D flip-flop
-│   ├── 3_SIPO.circ                                 4-bit Serial-In Parallel-Out (SIPO) shift register
-│   ├── 4_mod_10_register_counter.circ              Programmable 4-bit modulo counter with hex display
-│   ├── 5_btn_to_pulse.circ                         3-stage button-to-single-clock-pulse edge detector (`clk_enter`)
-│   ├── 6_sequence_detecteor_101.circ               Dual Mealy and Moore `101` overlapping sequence detectors
-│   ├── 7_Single_traffic_light.circ                 Single-road 3-state traffic-light controller (4-tick phases)
-│   ├── 8_traffic_system.circ                       Two-way NS/EW traffic-light controller (initial 3-register design)
-│   ├── 8_traffic_system - Copy.circ                Two-way NS/EW traffic-light controller (12-cycle master-timer revision)
-│   ├── 9_wending_machine.circ                      10-cent coin vending-machine FSM (nickel/dime + change)
-│   ├── 10_door_lock.circ                           3-digit (`2-3-1`) combination door-lock FSM
-│   ├── 11_RAM_4X8.circ                             4 × 8-bit register-file RAM (`ram_circ`)
-│   ├── 12_program_counter.circ                     4-bit Program Counter + 4×8 instruction ROM (`Program_counter`)
-│   ├── 13_calculating_part.circ                    8-bit accumulator datapath with add/sub/load/zero-flag (`accumulator`)
-│   ├── 14_cpu_part.circ                            2-bit Fetch/Execute/Halt CPU control FSM (`fsm`)
-│   ├── 15_cpu.circ                                 Complete 8-bit accumulator CPU (`acc`, `fsm_circut`, `pc`, `main`)
-│   └── test                                        Logisim `v3.0 hex words addressed` ROM program image
-└── .git/                                           Git repository metadata (unexpanded here)
+└── sequential/                                     16 `.circ` projects and 1 ROM hex image
+    ├── 1_sr_and_gated_D_latch.circ                 NOR-based SR latch and gated D latch
+    ├── 2_masterSlave_D.circ                        Gate-level master-slave D flip-flop vs. built-in D flip-flop
+    ├── 3_SIPO.circ                                 4-bit Serial-In Parallel-Out (SIPO) shift register
+    ├── 4_mod_10_register_counter.circ              Programmable 4-bit modulo counter with hex display
+    ├── 5_btn_to_pulse.circ                         3-stage button-to-single-clock-pulse edge detector (`clk_enter`)
+    ├── 6_sequence_detecteor_101.circ               Dual Mealy and Moore `101` overlapping sequence detectors
+    ├── 7_Single_traffic_light.circ                 Single-road 3-state traffic-light controller (4-tick phases)
+    ├── 8_traffic_system.circ                       Two-way NS/EW traffic-light controller (initial 3-register design)
+    ├── 8_traffic_system - Copy.circ                Two-way NS/EW traffic-light controller (12-cycle master-timer revision)
+    ├── 9_wending_machine.circ                      10-cent coin vending-machine FSM (nickel/dime + change)
+    ├── 10_door_lock.circ                           3-digit (`2-3-1`) combination door-lock FSM
+    ├── 11_RAM_4X8.circ                             4 × 8-bit register-file RAM (`ram_circ`)
+    ├── 12_program_counter.circ                     4-bit Program Counter + 4×8 instruction ROM (`Program_counter`)
+    ├── 13_calculating_part.circ                    8-bit accumulator datapath with add/sub/load/zero-flag (`accumulator`)
+    ├── 14_cpu_part.circ                            2-bit Fetch/Execute/Halt CPU control FSM (`fsm`)
+    ├── 15_cpu.circ                                 Complete 8-bit accumulator CPU (`acc`, `fsm_circut`, `pc`, `main`)
+    └── test                                        Logisim `v3.0 hex words addressed` ROM program image
 ```
 
 > **Directory Notes:**
-> - The folder name `sequencial/` is spelled as-is in the repository.
-> - Counting non-`.git` files: **2** documentation files at the root (`README.md`, `desc.md`), **17** files in `combinational/`, and **17** files in `sequencial/` (**36** files total).
-> - Files currently in the workspace that are not listed in `README.md` (or renamed since): `combinational/15_MULTI_TASK.circ` (listed as `15_MULTI_TAASK.circ` in `README.md`), `combinational/4x6_multiplier.circ`, `combinational/carry_look_ahead_adder_3_bit.circ`, and `sequencial/test`.
+> - Counting the tracked project and documentation files (excluding `.git` metadata): **2** documentation files at the root, **17** files in `combinational/`, and **17** files in `sequential/` (**36** files total).
+> - `sequential/` contains 16 circuit projects and the `test` ROM image used by the CPU project.
 
 ---
 
@@ -62,7 +60,7 @@ Digital Design/
 - **Role:** Primary repository landing page and quick-start guide.
 - **Contents:**
   - Lists tool prerequisites (Logisim Evolution 4.1.0+, Java 21+) and simulation instructions (`File > Open`, `Poke` tool, **Simulate > Tick Enabled**).
-  - Provides summary tables indexing `.circ` files in `combinational/` and `sequencial/`, along with an ASCII tree diagram and a note explaining the preserved `sequencial` folder name.
+  - Provides summary tables indexing circuit projects in `combinational/` and `sequential/`, plus the `test` ROM image.
 
 ### `desc.md`
 - **Role:** Comprehensive technical documentation (this file) detailing the directory layout, circuit interfaces, internal logic, state transitions, memory contents, and observed implementation quirks for every file.
@@ -266,9 +264,9 @@ All 17 files in `combinational/` define a single circuit named `main` (set as `<
 
 ---
 
-## 4. Sequential Circuits (`sequencial/`)
+## 4. Sequential Circuits (`sequential/`)
 
-### `sequencial/1_sr_and_gated_D_latch.circ`
+### `sequential/1_sr_and_gated_D_latch.circ`
 - **Main Circuit:** `main`
 - **Purpose:** Demonstrates both a basic active-high NOR SR latch and a level-sensitive gated D latch side by side.
 - **Inputs & Outputs:**
@@ -278,7 +276,7 @@ All 17 files in `combinational/` define a single circuit named `main` (set as `<
   - **Top circuit (SR Latch):** Two cross-coupled `NOR Gate`s (`S` drives the `notQ` NOR gate; `R` drives the `Q` NOR gate). `S=1, R=0` sets `Q=1`; `S=0, R=1` resets `Q=0`; `S=0, R=0` holds state.
   - **Bottom circuit (Gated D Latch):** `D` and `~D` (`NOT Gate`) are gated with `Enable` using two `AND Gate`s (`S' = D·Enable`, `R' = ~D·Enable`) that feed a second cross-coupled `NOR` latch (`Q2`, `notQ2`).
 
-### `sequencial/2_masterSlave_D.circ`
+### `sequential/2_masterSlave_D.circ`
 - **Main Circuit:** `main`
 - **Purpose:** Compares a gate-level master-slave D flip-flop against Logisim's built-in `D Flip-Flop` component.
 - **Inputs & Outputs:**
@@ -288,7 +286,7 @@ All 17 files in `combinational/` define a single circuit named `main` (set as `<
   - **Master-Slave Circuit:** Two cascaded gated D latches built from `NOT`, `AND`, and cross-coupled `NOR` gates. The master latch is transparent when `clk = 1` and passes its stored value to the slave latch when `~clk = 1` (`clk = 0`), making `Q_masterSlave` **falling-edge triggered**.
   - **Direct Built-in DFF:** Logisim's `D Flip-Flop` uses its default **rising-edge** trigger, allowing direct observation of the half-cycle phase difference between falling-edge master-slave behavior and rising-edge sampling.
 
-### `sequencial/3_SIPO.circ`
+### `sequential/3_SIPO.circ`
 - **Main Circuit:** `main`
 - **Purpose:** 4-bit Serial-In, Parallel-Out (SIPO) shift register.
 - **Inputs & Outputs:**
@@ -298,7 +296,7 @@ All 17 files in `combinational/` define a single circuit named `main` (set as `<
   - Four `D Flip-Flop`s chained in series (`SIN → D0`, `Q3 → D1`, `Q2 → D2`, `Q1 → D3`).
   - All flip-flops share `CLK` and asynchronous `RESET`, shifting data from `Q3` toward `Q0` on each rising clock edge.
 
-### `sequencial/4_mod_10_register_counter.circ`
+### `sequential/4_mod_10_register_counter.circ`
 - **Main Circuit:** `main`
 - **Purpose:** Configurable 4-bit modulo counter built with a register, adder, comparator, and multiplexers, displayed on a hex digit readout.
 - **Inputs & Outputs:**
@@ -315,7 +313,7 @@ All 17 files in `combinational/` define a single circuit named `main` (set as `<
   - Unsigned `4-bit Comparator` checks `next_raw < limit` (`LT`).
   - First `Multiplexer` selects `next_raw` if `LT == 1`, otherwise wraps to the preset value; second `Multiplexer` allows synchronous override via `(90,430)` before feeding `Register.D`.
 
-### `sequencial/5_btn_to_pulse.circ`
+### `sequential/5_btn_to_pulse.circ`
 - **Main Circuit:** `clk_enter`
 - **Purpose:** Synchronizes a `Button` press to the clock and outputs a clean **single-clock-cycle pulse** on a rising button transition.
 - **Inputs & Outputs:**
@@ -325,7 +323,7 @@ All 17 files in `combinational/` define a single circuit named `main` (set as `<
   - Three `D Flip-Flop`s (`FF1 → FF2 → FF3`) share `clk`, forming a 3-stage shift chain from `btn`.
   - A `NOT Gate` and `AND Gate` compute `Result = FF2.Q · (~FF3.Q)`, producing a 1-clock-wide pulse two clock edges after `btn` goes high regardless of how long the button remains held.
 
-### `sequencial/6_sequence_detecteor_101.circ`
+### `sequential/6_sequence_detecteor_101.circ`
 - **Main Circuit:** `main`
 - **Purpose:** Compares **Mealy** and **Moore** FSM implementations of an overlapping `101` serial sequence detector on the same input stream.
 - **Inputs & Outputs:**
@@ -339,7 +337,7 @@ All 17 files in `combinational/` define a single circuit named `main` (set as `<
     - `M0_next = btn`, `M1_next = (btn · M1 · ~M0) + (M0 · ~btn)`, `moore = M1 · M0`.
     - Transitions `00 --1--> 01 --0--> 10 --1--> 11` (output `moore = 1` only in state `11`, supporting overlapping `10101` via `11 --0--> 10 --1--> 11`).
 
-### `sequencial/7_Single_traffic_light.circ`
+### `sequential/7_Single_traffic_light.circ`
 - **Main Circuit:** `main`
 - **Purpose:** Single-direction 3-phase traffic-light controller cycling Green → Yellow → Red, holding each phase for 4 clock ticks.
 - **Inputs & Outputs:**
@@ -350,7 +348,7 @@ All 17 files in `combinational/` define a single circuit named `main` (set as `<
   - **State (`Register#18`, 2-bit):** Advances on `Adder.Cout` (`Multiplexer#13`) and wraps back to `00` when `state + 1 == 3` (`Comparator#17` with Constant `0x3` + `Multiplexer#14`).
   - **Output Decoder:** `Splitter#3` swaps bit indices (`bit0="1", bit1="0"`) so `NOT`/`AND` gates light Green (`00`), Yellow (`01`), and Red (`10`).
 
-### `sequencial/8_traffic_system.circ`
+### `sequential/8_traffic_system.circ`
 - **Main Circuit:** `main`
 - **Purpose:** Initial 2-way North-South / East-West intersection traffic-light controller using two timer/limit registers and one state register.
 - **Inputs & Outputs:**
@@ -360,7 +358,7 @@ All 17 files in `combinational/` define a single circuit named `main` (set as `<
   - 2-bit state register cycles `00` (NS Green, EW Red) → `01` (NS Yellow, EW Red) → `10` (NS Red, EW Green) → `11` (NS Red, EW Yellow) using `Splitter`, `NOT`, and `AND` gates.
   - Timing uses a 2-bit `timer` register (`+1`), a 2-bit `limit` register (`+2`), and a `Comparator` checking `(timer + 1) == limit`. Because `Adder16.Cout` (`limit + 2 >= 4`) directly drives the state-advance mux while `limit = 2` spans cycles 4 and 5, states `00` and `10` stay active for 5 cycles while yellow states `01` and `11` stay active for 1 cycle (12-cycle period: `5 + 1 + 5 + 1`; corrected in `8_traffic_system - Copy.circ`).
 
-### `sequencial/8_traffic_system - Copy.circ`
+### `sequential/8_traffic_system - Copy.circ`
 - **Main Circuit:** `main`
 - **Purpose:** Revised, clean 2-way NS/EW traffic-light controller replacing the two 2-bit timing registers with a single 4-bit master counter.
 - **Inputs & Outputs:**
@@ -374,7 +372,7 @@ All 17 files in `combinational/` define a single circuit named `main` (set as `<
     - `10` (`NS_RED`, `EW_GREEN`): ticks `6–9` (**4 cycles**)
     - `11` (`NS_RED`, `EW_YELLOW`): ticks `10–11` (**2 cycles**)
 
-### `sequencial/9_wending_machine.circ`
+### `sequential/9_wending_machine.circ`
 - **Main Circuit:** `main`
 - **Purpose:** Finite State Machine for a 10¢ vending machine accepting nickels (5¢) and dimes (10¢) with change return.
 - **Inputs & Outputs:**
@@ -389,7 +387,7 @@ All 17 files in `combinational/` define a single circuit named `main` (set as `<
     - `Q = 0` (0¢): `N=1,D=0` → `Q=1` (0¢→5¢); `D=1,N=0` → `DISPENSE=1, CHANGE=0, Q=0`.
     - `Q = 1` (5¢): `N=1,D=0` → `DISPENSE=1, CHANGE=0, Q=0`; `D=1,N=0` → `DISPENSE=1, CHANGE=1, Q=0`.
 
-### `sequencial/10_door_lock.circ`
+### `sequential/10_door_lock.circ`
 - **Main Circuit:** `main` (includes subcircuit `clock_enter`)
 - **Purpose:** 3-digit (`2 → 3 → 1`) sequential combination door-lock controller.
 - **Subcircuits:**
@@ -403,7 +401,7 @@ All 17 files in `combinational/` define a single circuit named `main` (set as `<
   - On each `enter` pulse (`clock_enter.O == 1`): matching `digits` advances `00 → 01 → 10 → 11`; any mismatch returns to `00`.
   - Reaching state `11` lights `open_gate` (`Q1 · Q0`); another `enter` pulse returns to `00` (locked), and `reset` asynchronously clears both flip-flops.
 
-### `sequencial/11_RAM_4X8.circ`
+### `sequential/11_RAM_4X8.circ`
 - **Main Circuit:** `ram_circ`
 - **Purpose:** Structural 4 × 8-bit dual-address (separate read/write port) RAM built from registers, a decoder, and a multiplexer.
 - **Inputs & Outputs:**
@@ -414,7 +412,7 @@ All 17 files in `combinational/` define a single circuit named `main` (set as `<
   - Write path: A 2-to-4 `Decoder` (`sel = WA`) gated with `WE` through four 30px `AND Gate`s drives `R0.WE`–`R3.WE`.
   - Read path: An 8-bit 4:1 `Multiplexer` (`sel = RA`) selects `R0.Q`–`R3.Q` onto `RD` asynchronously/combinationally.
 
-### `sequencial/12_program_counter.circ`
+### `sequential/12_program_counter.circ`
 - **Main Circuit:** `Program_counter`
 - **Purpose:** Standalone 4-bit Program Counter paired with a 4×8 instruction ROM (building block for `15_cpu.circ`).
 - **Inputs & Outputs:**
@@ -425,7 +423,7 @@ All 17 files in `combinational/` define a single circuit named `main` (set as `<
   - A 4-bit `Adder` adds Constant `1` to `PC`. Two cascaded 4-bit 2:1 `Multiplexer`s enforce priority `Load > INC > Hold` (`Load=1 → Target`, `Load=0 & INC=1 → PC+1`, `Load=0 & INC=0 → PC`).
   - `PC` addresses a `4×8` `ROM` (initialized to all `0` in this standalone file) driving `INSRT`.
 
-### `sequencial/13_calculating_part.circ`
+### `sequential/13_calculating_part.circ`
 - **Main Circuit:** `accumulator`
 - **Purpose:** Standalone 8-bit accumulator datapath with add, subtract, immediate load, synchronous clear, and zero-flag comparison (building block for `15_cpu.circ`).
 - **Inputs & Outputs:**
@@ -437,7 +435,7 @@ All 17 files in `combinational/` define a single circuit named `main` (set as `<
   - `Mux1` (`sel = Load`) overrides the arithmetic result with `IMM`; `Mux2` (`sel = reset`) overrides with the 8-bit value on pin `(830,360)` (intended to be `0`).
   - An 8-bit `Comparator` compares `ACC` against pin `(830,360)` and drives the `Z` LED (`EQ`).
 
-### `sequencial/14_cpu_part.circ`
+### `sequential/14_cpu_part.circ`
 - **Main Circuit:** `fsm`
 - **Purpose:** Standalone 2-bit control-unit Finite State Machine for the Fetch–Execute–Halt cycle (building block for `15_cpu.circ`).
 - **Inputs & Outputs:**
@@ -453,7 +451,7 @@ All 17 files in `combinational/` define a single circuit named `main` (set as `<
       - `IR = 11`: asserts `HOLD`; next state = `10` (Halt).
     - **State `10` (Halt):** Asserts `HALT = 1`; loops in `10` until `RESET`.
 
-### `sequencial/15_cpu.circ`
+### `sequential/15_cpu.circ`
 - **Main Circuit:** `main` (with subcircuits `acc`, `fsm_circut`, `pc`)
 - **Purpose:** Integrates the Program Counter + ROM (`pc`), Instruction Register (`IR`), Control Unit (`fsm_circut`), and Accumulator (`acc`) into a complete 8-bit CPU.
 - **Subcircuits:**
@@ -467,7 +465,7 @@ All 17 files in `combinational/` define a single circuit named `main` (set as `<
   - Instantiates `pc`, `fsm_circut`, `acc`, an 8-bit `Register` (Instruction Register, enabled by `IR_LD`), `Splitters` extracting `IR[7:6]` (2-bit opcode to `fsm_circut.IR`) and `IR[3:0]` (4-bit `Target` to `pc` and zero-extended 8-bit immediate to `acc`), two `Hex Digit Display`s (`PROGRAM_COUNTER` and 2-bit `STATE`), `HOLD` and `ZERO_FLAG` LEDs, and 8-bit `INSTRUCTION` / `ACCUMULATOR` output pins.
   - **Important `<appear>` Port Alignment Note:** In `acc`'s `<appear>` block, the left-side ports were positioned at `y = 60, 80, 90, 100, 110, 120` (10px spacing on the lower pins) instead of uniform 20px spacing (`60, 80, 100, 120, 140, 160`). Because `main`'s wires connect on a 20px grid (`y = 250, 270, 290, 310, 330, 350`), `Clock` connects to `acc.IMM`, the 8-bit immediate connects to `acc.Load`, `Constant 0x0` connects to `acc.clk`, `LOAD_IMM` and `reset` miss `acc`'s ports, and `acc.sub`/`acc.reset` remain unconnected in the current saved state.
 
-### `sequencial/test`
+### `sequential/test`
 - **Format:** Plain-text Logisim memory image (`v3.0 hex words addressed`, 76 bytes).
 - **Contents:**
   ```text
